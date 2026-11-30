@@ -1,3 +1,225 @@
+========================================================= PROGRAM 1 =========================================================
+PROGRAM 1
+Understanding the Background and Driving Forces for taking an Agile Approach to Software Development.
+
+Aim:
+To understand the Background and Driving Forces for taking an Agile Approach to Software Development.
+
+Objective:
+To study and understand the reasons behind the evolution of Agile methodology and to identify the key factors that make Agile suitable for modern software development.
+
+Problem Statement:
+Traditional software development models like Waterfall fail to adapt to changing requirements and result in delayed feedback and low customer satisfaction. Agile methodology was introduced to overcome these issues by promoting flexibility, collaboration and continuous delivery.
+
+Description:
+Agile software development is a modern approach that focuses on flexibility, collaboration and delivering working software quickly and continuously. It emerged as a response to the problems and limitations faced in traditional software development methods like the Waterfall model.
+
+Background of Agile Approach
+It is not possible to get all customer requirements at the beginning of the project. Requirements can get changed or modified. There is always scope for more than what time and money allow.
+
+1. Problems in Traditional Models:
+- In traditional methods (like Waterfall), each phase (requirements, design, coding, testing) is done one after the other.
+- Changes are difficult once development starts.
+- Testing is done at the end, so issues are discovered late.
+- Customers have to wait till the end to see the product.
+- Final product may not meet customer expectations if requirements change.
+
+2. Need for a Flexible Model:
+- Software requirements often change during the development process.
+- Customers need to see progress regularly and give feedback.
+- Fast delivery of working software is necessary in the competitive IT world.
+
+3. Introduction of Agile:
+- In 2001, 17 software experts created the Agile Manifesto, which gave the principles of Agile development.
+- The focus shifted to people, collaboration, quick delivery and responding to change.
+- It is focusing on:
+  * Individuals and interactions over processes and tools.
+  * Working software over comprehensive documentation.
+  * Customer collaboration over contract negotiation.
+  * Responding to change over following a fixed plan.
+
+Driving Forces of Agile Development
+Driving forces are the real-world problems, challenges, goals and changing needs in software development that forced people to find a better way that led people to adopt Agile. The main reasons that pushed the software industry to move from traditional development models to Agile methods are listed below.
+
+1. Customer Satisfaction:
+- Agile gives importance to the customer.
+- Software is delivered in small parts (called iterations or sprints) and the customer can see working results early.
+
+2. Flexibility and Adaptability:
+- Requirements can change even late in development.
+- Agile teams are ready to make changes and adjust their plans.
+
+3. Continuous Delivery:
+- Agile promotes delivering small and usable pieces of software frequently.
+- This helps in faster releases and quicker feedback.
+
+4. Better Collaboration and Communication:
+- Agile encourages close interaction between developers, testers and customers.
+- Daily meetings (called stand-ups) help the team stay in sync.
+
+5. Early Detection of Errors:
+- Testing is done throughout the development cycle.
+- Problems are detected early, reducing the cost and time of fixing bugs.
+
+6. Team Empowerment and Motivation:
+- Agile teams are self-organized and take ownership of their work.
+- This increases motivation and productivity.
+
+7. Improved Quality:
+- Regular testing, continuous integration and feedback ensure better software quality.
+
+Conclusion:
+This Agile approach to software development is introduced to overcome the disadvantages of traditional model like Waterfall approach. The Agile practices enhance the collaboration, adaptability, flexibility and delivering working software quickly and continuously.
+
+
+========================================================= PROGRAM 2 =========================================================
+PROGRAM 2
+Understand the business value of adopting agile approach.
+
+Aim:
+To study and understand how the Agile methodology contributes to business value in terms of speed, flexibility, customer satisfaction and team productivity in software development.
+
+Objective:
+1. To understand how Agile methods reduce risk and support cost-effective development.
+2. To compare Agile with traditional software development models in terms of business impact.
+3. To identify the core principles of Agile that support business goals.
+
+Problem statement:
+In traditional software development models like the Waterfall approach, late delivery, rigid requirements and lack of customer involvement often led to project failure or dissatisfaction. In today's competitive and fast-evolving business environment, organizations require a methodology that supports faster delivery, frequent updates, active customer involvement to adapt to change. This experiment aims to understand how Agile methodology addresses these problems and delivers measurable business value by improving delivery speed, product quality and customer satisfaction through its iterative and adaptive approach.
+
+Description:
+Agile is a modern, iterative software development approach that emphasizes collaboration, flexibility, continuous feedback and high-quality outputs. Agile frameworks (like Scrum, Kanban, XP) help organizations respond to change faster, reduce time to market and align better with customer needs. Traditional models like Waterfall often fail to adapt to changes once the project has started, while Agile welcomes changes at any stage of development.
+
+Business Value of Adopting Agile Approach:
+Business value is strongly related to the organizations ability to make fast business decisions based on market changes, customers and business trends and pivot when needed. Business value refers to the clear and conceptual benefits an organization gain, such as:
+
+1. Faster time to market:
+Iterative releases (sprints) mean that usable features are delivered quickly. Businesses gain competitive advantage by releasing before their competitors.
+Example: Develop a food delivery app.
+The Agile team breaks down the project into features and starts with core features:
+- User login
+- Restaurant list
+- Place order
+These are delivered in Sprint 1, allowing the company to launch a minimum viable product (MVP) in just 2 weeks.
+Business Value: Company starts getting users and market feedback early.
+
+2. Customer satisfaction:
+Agile focuses on regular customer feedback, ensuring the product meets actual user needs and increasing customer satisfaction. The real-time changes can be incorporated quickly based on stakeholder feedback.
+Example: After Sprint 1, customers complain that the order tracking feature is missing. The team adds "Live Order Tracking" in Sprint 2 based on feedback.
+Business Value: Users feel heard, leading to better retention and satisfaction.
+
+3. Better product quality:
+Frequent testing and continuous integration improve product reliability. The changes in requirements are welcomed, improving adaptability in dynamic markets.
+Example: The team uses Test-Driven Development (TDD) and performs code reviews every sprint.
+Business Value: High-quality product with fewer post-launch issues.
+
+4. Reduced risks and cost:
+Short development cycles reduce the risk of complete failure. Problems are identified early, reducing the cost and impact of errors. Agile minimizes wastage by focusing only on essential features. Early delivery enables early revenue generation.
+Example: A bug is found in payment gateway integration during Sprint 2. The Agile process ensures frequent testing, so the bug is caught early and fixed before going live. Initially, the company thought to build a full app in 6 months. But by Agile delivery, they launched a basic version in 4 weeks, saving time and money.
+Business Value: Avoids financial loss or reputation damage, reduced development cost, efficient resource use.
+
+5. Adaptability to Change:
+The ability of a software development team to respond quickly and efficiently to new or changing requirements, customer feedback, or market trends at any stage of the development process.
+Example: Midway, a competitor app launches a "wallet cashback" feature. The Product Owner adds this as a new backlog item and the team implements it in Sprint 3.
+Business Value: Business stays competitive and aligned with market trends.
+
+6. Improved team collaboration:
+Daily stand-up meetings, retrospectives and shared ownership boost motivation and productivity. Stakeholders have visibility into every stage of the project.
+
+Conclusion:
+The Agile approach significantly enhances business value by delivering faster, reducing waste, improving quality and engaging stakeholders throughout the project lifecycle.
+
+
+
+========================================================= PROGRAM 3 =========================================================
+PROGRAM 3
+Understand agile development practices.
+
+Aim:
+Implementation of Agile Development Practices.
+
+Objective:
+- To gain a practical understanding of Agile software development methodologies.
+- To simulate an Agile development process (e.g., Scrum or Kanban).
+- To experience iterative development, sprint planning, daily stand-ups and retrospective.
+
+Problem Statement:
+To simulate an Agile (Scrum/Kanban) workflow to develop a small software project (e.g., a To-Do List App) and analyze its effectiveness compared to traditional approaches.
+
+Description:
+1. Agile Methodology
+Agile is an iterative and incremental approach to software development that focuses on collaboration, customer feedback and small, rapid releases. Key principles include:
+- Individuals and interactions over processes and tools.
+- Working software over comprehensive documentation.
+- Customer collaboration over contract negotiation.
+- Responding to change over following a plan.
+
+2. Common Agile Frameworks
+a) Scrum
+- Roles: Product Owner, Scrum Master, Development Team.
+- Artifacts: Product Backlog, Sprint Backlog, Increment.
+- Ceremonies:
+  * Sprint Planning (selecting tasks for the sprint).
+  * Daily Stand-up (15-minute progress check).
+  * Sprint Review (demo to stakeholders).
+  * Sprint Retrospective (team improvement discussion).
+
+b) Kanban - Focuses on visualizing work, limiting work in progress (WIP) and continuous delivery.
+- Visual workflow (Kanban board with columns: To Do, In Progress, Done).
+- Work In Progress (WIP) limits (prevents overloading the team).
+- Continuous delivery (no fixed sprints, tasks pulled as capacity allows).
+
+3. Requirements
+3.1 Software/Hardware
+- Project Management Tool: Trello, Jira, or physical Kanban board.
+- Development Environment: VS Code, Git, Python/Java/JavaScript (based on project).
+- Collaboration Tools: Microsoft Teams for communication.
+
+3.2 Team Structure (For Scrum Simulation)
+- Product Owner (PO): Defines requirements (user stories).
+- Scrum Master (SM): Ensures Agile practices are followed.
+- Developers (3-5 members): Code, test and deliver features.
+
+4. Procedure
+4.1 Setup
+1. Form a team (Product Owner, Scrum Master, Developers).
+2. Choose a project (e.g., a basic web/mobile app).
+3. Set up a task board (To Do, In Progress, Done).
+
+4.2 Sprint planning
+1. Define user stories (e.g., "As a user, I want to add tasks to my to-do list").
+2. Prioritize tasks in the product backlog.
+3. Select tasks for Sprint 1 (e.g., UI design, basic functionality).
+
+4.3 Daily Stand-ups (15 mins each day)
+Each member answers:
+- What did you do yesterday?
+- What will you do today?
+- Any blockers?
+
+4.4 Development & Testing
+- Developers code features, update the Kanban board.
+- Continuous Integration (CI) checks (if automated testing is set up).
+
+4.5 Sprint Review & Retrospective
+1. Give a demo working software to stakeholders.
+2. Discuss the improvements (What went well? What didn't?)
+
+4.6 Sprint 2 (Enhancements & Feedback Incorporation)
+- Add new features (e.g., task categories, due dates).
+- Refactor code based on feedback.
+
+5. Observations
+Agile Metrics Tracking:
+Metric            | Sprint 1       | Sprint 2
+Tasks Completed   | 5/8            | 7/8
+Bugs Reported     | 3              | 1
+Customer Feedback | Basic UI works | More features needed
+
+Conclusion:
+The above experiment successfully simulated Agile development, experiencing iterative progress, teamwork and adaptive planning. Agile practices improve flexibility and customer satisfaction compared to traditional models like Waterfall.
+
+
 ========================================================= PROGRAM 4 =========================================================
 Aim: 
 To implement the Test-Driven Development (TDD) for a Software Module using Unit Testing. 
