@@ -1,0 +1,1024 @@
+====================================================PROGRAM 1 =======================================================================
+Program 1
+Bigdata Technologies Laboratory.
+Week - 1
+Hadoop Installation on a) Single Node and SPARK Installation, Launch a cloud instance for AWS instance on Centos 7
+
+1. Install Java (Oracle JDK 8).
+
+Step 1 - Download
+Go to Oracle Java SE 8 archive:
+https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html
+Download Windows x64 JDK installer. (You'll need to log into your Oracle account.)
+
+Step 2 - Install
+Run the installer.
+Default install path will be:
+"C:\Program Files\Java\jdk1.8.0_xxx"
+Note: (Replace xxx with your actual version number, e.g., jdk1.8.0_381.)
+
+Step 3 - Set Environment Variables
+1. Press Win + S -> Search Environment Variables -> Click Edit the system environment variables.
+2. In the System Properties window -> Environment Variables...
+3. Under System variables, click New:
+   - Variable name: JAVA_HOME
+   - Variable value: "C:\Program Files\Java\jdk1.8.0_xxx"
+4. Still under System variables, find Path -> Click Edit -> New:
+   - "%JAVA_HOME%\bin"
+5. Click OK on all windows.
+
+Step 4 - Verify
+Open Command Prompt and run:
+java -version
+
+You should see:
+java version "1.8.0_381"
+Java(TM) SE Runtime Environment ...
+Java HotSpot(TM) 64-Bit Server VM ...
+
+2. Install Hadoop (Single Node).
+
+Step 1 - Download Hadoop
+Go to: https://hadoop.apache.org/releases.html
+Download Hadoop 3.3.6 binary (.tar.gz).
+Extract with 7-Zip:
+- Right-click -> 7-Zip -> Extract Here.
+- Move folder to: "C:\hadoop"
+
+Step 2 - Set Hadoop Environment Variables
+1. Open Environment Variables again.
+2. Add:
+   - Variable name: HADOOP_HOME
+   - Variable value: "C:\hadoop"
+3. Edit Path -> Add:
+   - "%HADOOP_HOME%\bin"
+   - "%HADOOP_HOME%\sbin"
+
+Step 3 - Configure Hadoop Files
+Go to: "C:\hadoop\etc\hadoop"
+Edit the following files:
+
+core-site.xml
+<configuration>
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://localhost:9000</value>
+    </property>
+</configuration>
+
+hdfs-site.xml
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>1</value>
+    </property>
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:///C:/hadoop/data/namenode</value>
+    </property>
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:///C:/hadoop/data/datanode</value>
+    </property>
+</configuration>
+
+hadoop-env.cmd
+Find:
+set JAVA_HOME=
+Replace with:
+set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_xxx
+
+Step 4 - Format NameNode
+hdfs namenode -format
+
+Step 5 - Start Hadoop Services
+start-dfs.cmd
+start-yarn.cmd
+
+Step 6 - Access Web UIs
+NameNode UI -> http://localhost:9870
+YARN UI -> http://localhost:8088
+
+
+3. Install Apache Spark
+
+Step 1 - Download Spark
+Go to: https://spark.apache.org/downloads.html
+Choose:
+- Version: 3.5.1
+- Package Type: Pre-built for Hadoop 3.x
+Extract to: C:\spark
+
+Step 2 - Set Spark Environment Variables
+1. Variable name: SPARK_HOME
+   Variable value: "C:\spark"
+2. Add to Path:
+   - "%SPARK_HOME%\bin"
+   - "%SPARK_HOME%\sbin"
+
+Step 3 - Start Spark
+start-master.cmd
+start-worker.cmd spark://localhost:7077
+
+Step 4 - Access Spark UIs
+Spark Master UI -> http://localhost:8080
+Spark Application UI -> http://localhost:4040 (only when jobs run)
+
+4. Verification
+hadoop version
+spark-shell --version
+
+Both should display their respective versions.
+
+====================================================PROGRAM 2 =======================================================================
+Program 2
+Example Python program using MongoDB to perform CRUD operations on a student collection:
+
+1. Setup
+Install the pymongo library if you haven't already:
+pip install pymongo
+
+2. Python Program – CRUD on students Collection
+
+from pymongo import MongoClient
+
+client = MongoClient("mongodb://localhost:27017/")
+db = client["school"]          # Database name: school
+collection = db["students"]    # Collection name: students
+
+# CREATE - Insert Document
+def create_student(name, age, grade):
+    student = {"name": name, "age": age, "grade": grade}
+    result = collection.insert_one(student)
+    print(f"Student inserted with ID: {result.inserted_id}")
+
+# READ - Find Documents
+def read_students():
+    print("\nStudent Records:")
+    for student in collection.find():
+        print(student)
+
+# UPDATE - Modify Document
+def update_student(name, new_age):
+    result = collection.update_one({"name": name}, {"$set": {"age": new_age}})
+    if result.matched_count > 0:
+        print(f"Updated {result.modified_count} student(s).")
+    else:
+        print("No student found with that name.")
+
+# DELETE - Remove Document
+def delete_student(name):
+    result = collection.delete_one({"name": name})
+    if result.deleted_count > 0:
+        print(f"Deleted {result.deleted_count} student(s).")
+    else:
+        print("No student found with that name.")
+
+if __name__ == "__main__":
+    # CREATE
+    create_student("Alice", 20, "A")
+    create_student("Bob", 21, "B")
+
+    # READ
+    read_students()
+
+    # UPDATE
+    update_student("Alice", 22)
+
+    # READ again
+    read_students()
+
+    # DELETE
+    delete_student("Bob")
+
+    # READ final
+    read_students()
+
+Output:
+Student inserted with ID: 66b4a1a9d8c12a2e7a1c3341
+Student inserted with ID: 66b4a1a9d8c12a2e7a1c3342
+
+Student Records:
+{'_id': ObjectId('66b4a1a9d8c12a2e7a1c3341'), 'name': 'Alice', 'age': 20, 'grade': 'A'}
+{'_id': ObjectId('66b4a1a9d8c12a2e7a1c3342'), 'name': 'Bob', 'age': 21, 'grade': 'B'}
+Updated 1 student(s).
+
+Student Records:
+{'_id': ObjectId('66b4a1a9d8c12a2e7a1c3341'), 'name': 'Alice', 'age': 22, 'grade': 'A'}
+{'_id': ObjectId('66b4a1a9d8c12a2e7a1c3342'), 'name': 'Bob', 'age': 21, 'grade': 'B'}
+Deleted 1 student(s).
+
+Student Records:
+{'_id': ObjectId('66b4a1a9d8c12a2e7a1c3341'), 'name': 'Alice', 'age': 22, 'grade': 'A'}
+
+====================================================PROGRAM 3=======================================================================
+ii. Design and Store student details in Redis using a key-value format and perform update and retrieval operations.
+
+Redis:
+Redis is an in-memory database that stores data in key-value format.
+You can store each student's details as a hash (like a dictionary).
+
+Operations:
+• Store (Create) -> Use hset to set field values inside a hash.
+• Update -> Use hset again to overwrite field values.
+• Retrieve -> Use hgetall to get all fields and values for a key.
+
+Python Program – Store, Update, and Retrieve Student Details
+
+import redis
+
+# Connect to Redis
+r = redis.Redis(host='localhost', port=6379, db=0)
+
+# CREATE / STORE Student Details
+def store_student(student_id, name, age, grade):
+    key = f"student:{student_id}"  # Unique key for each student
+    r.hset(key, mapping={"name": name, "age": age, "grade": grade})
+    print(f"Student {name} stored successfully.")
+
+# RETRIEVE Student Details
+def retrieve_student(student_id):
+    key = f"student:{student_id}"
+    student = r.hgetall(key)
+    if student:
+        print(f"Details for Student {student_id}:")
+        for field, value in student.items():
+            print(f"  {field.decode()}: {value.decode()}")
+    else:
+        print("Student not found.")
+
+# UPDATE Student Details
+def update_student(student_id, field, new_value):
+    key = f"student:{student_id}"
+    if r.exists(key):
+        r.hset(key, field, new_value)
+        print(f"Student {student_id} updated: {field} = {new_value}")
+    else:
+        print("Student not found.")
+
+if __name__ == "__main__":
+    # Store student records
+    store_student(101, "Alice", "20", "A")
+    store_student(102, "Bob", "21", "B")
+
+    # Retrieve all
+    retrieve_student(101)
+    retrieve_student(102)
+
+    # Update Alice's grade
+    update_student(101, "grade", "A+")
+
+    # Retrieve again to see update
+    retrieve_student(101)
+
+Output:
+Student Alice stored successfully.
+Student Bob stored successfully.
+Details for Student 101:
+  name: Alice
+  age: 20
+  grade: A
+Details for Student 102:
+  name: Bob
+  age: 21
+  grade: B
+Student 101 updated: grade = A+
+Details for Student 101:
+  name: Alice
+  age: 20
+  grade: A+
+
+====================================================PROGRAM 4 =======================================================================
+Program 4
+iii. Insert multiple schema-less documents into a MongoDB collection and retrieve them using filters.
+
+Schema-less documents:
+Schema-less documents in MongoDB mean each document can have different fields (no fixed structure like in SQL).
+insert_many() -> Insert multiple documents at once.
+find(filter) -> Retrieve documents based on certain conditions.
+
+Python Program
+
+from pymongo import MongoClient
+
+# Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+db = client["company"]            # Database: company
+collection = db["employees"]      # Collection: employees
+
+# INSERT multiple schema-less documents
+def insert_documents():
+    docs = [
+        {"name": "Alice", "age": 25, "department": "HR"},
+        {"name": "Bob", "skills": ["Python", "Django"], "experience": 3},
+        {"name": "Charlie", "age": 30, "role": "Manager"},
+        {"name": "David", "projects": 5, "remote": True}
+    ]
+    result = collection.insert_many(docs)
+    print(f"Inserted {len(result.inserted_ids)} documents.")
+
+# RETRIEVE documents with filters
+def retrieve_filtered():
+    print("\nEmployees with age > 26:")
+    for emp in collection.find({"age": {"$gt": 26}}):
+        print(emp)
+
+    print("\nEmployees with 'Python' skill:")
+    for emp in collection.find({"skills": "Python"}):
+        print(emp)
+
+if __name__ == "__main__":
+    insert_documents()
+    retrieve_filtered()
+
+Output:
+Inserted 4 documents.
+
+Employees with age > 26:
+{'_id': ObjectId('66b4c12fd8c12a2e7a1c3391'), 'name': 'Charlie', 'age': 30, 'role': 'Manager'}
+
+Employees with 'Python' skill:
+{'_id': ObjectId('66b4c12fd8c12a2e7a1c3390'), 'name': 'Bob', 'skills': ['Python', 'Django'], 'experience': 3}
+
+====================================================PROGRAM 5 =======================================================================
+Program 5
+
+i. Implement a Python program using Py2neo to create relationships between "Students" and "Courses" nodes and query which students have taken a particular course.
+
+Python Program:
+
+from py2neo import Graph, Node, Relationship
+
+# Connect to Neo4j
+# Make sure Neo4j is running and replace username/password
+graph = Graph("bolt://localhost:7687", auth=("neo4j", "password"))
+
+# Clear old data (optional)
+graph.delete_all()
+
+# Create Student nodes
+students = [
+    Node("Student", name="Alice"),
+    Node("Student", name="Bob"),
+    Node("Student", name="Charlie")
+]
+
+# Create Course nodes
+courses = [
+    Node("Course", title="Math"),
+    Node("Course", title="Physics"),
+    Node("Course", title="Chemistry")
+]
+
+# Add nodes to the graph
+for s in students:
+    graph.create(s)
+for c in courses:
+    graph.create(c)
+
+# Create TAKEN relationships
+graph.create(Relationship(students[0], "TAKEN", courses[0]))  # Alice -> Math
+graph.create(Relationship(students[0], "TAKEN", courses[1]))  # Alice -> Physics
+graph.create(Relationship(students[1], "TAKEN", courses[0]))  # Bob -> Math
+graph.create(Relationship(students[2], "TAKEN", courses[2]))  # Charlie -> Chemistry
+
+# Query: Students who have taken "Math"
+query = """
+MATCH (s:Student)-[:TAKEN]->(c:Course {title: $course_title})
+RETURN s.name AS student_name
+"""
+
+course_title = "Math"
+results = graph.run(query, course_title=course_title)
+
+print(f"Students who have taken {course_title}:")
+for record in results:
+    print(record["student_name"])
+
+Output:
+Students who have taken Math:
+Alice
+Bob
+====================================================PROGRAM 6 =======================================================================
+Program 6
+ii. Insert documents with varying fields into a MongoDB collection to demonstrate its schema-less nature.
+
+Python Program
+
+from pymongo import MongoClient
+
+# Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")  # default connection
+db = client["school_db"]                            # database
+collection = db["students"]                         # collection
+
+# Clear old data (optional)
+collection.delete_many({})
+
+# Insert documents with varying fields
+docs = [
+    {"name": "Alice", "age": 21, "major": "Computer Science"},
+    {"name": "Bob", "courses": ["Math", "Physics"]},
+    {"name": "Charlie", "age": 23, "address": {"city": "New York", "zip": "10001"}},
+    {"name": "David", "hobbies": ["reading", "gaming"], "graduated": True}
+]
+
+collection.insert_many(docs)
+print("Inserted documents into 'students' collection.")
+
+# Retrieve and display all documents
+for doc in collection.find():
+    print(doc)
+
+Sample Output (IDs will differ):
+Inserted documents into 'students' collection.
+{'_id': ObjectId('...'), 'name': 'Alice', 'age': 21, 'major': 'Computer Science'}
+{'_id': ObjectId('...'), 'name': 'Bob', 'courses': ['Math', 'Physics']}
+{'_id': ObjectId('...'), 'name': 'Charlie', 'age': 23, 'address': {'city': 'New York', 'zip': '10001'}}
+{'_id': ObjectId('...'), 'name': 'David', 'hobbies': ['reading', 'gaming'], 'graduated': True}
+
+
+====================================================PROGRAM 7 =======================================================================
+Program 7
+iii. Create a materialized view in MongoDB by aggregating total sales per region and storing the results in a separate collection.
+
+Python Program
+
+from pymongo import MongoClient
+
+# Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+db = client["sales_db"]
+
+# Source collection: sales
+sales_collection = db["sales"]
+
+# Clear old data (optional)
+sales_collection.delete_many({})
+
+# Insert sample sales data
+sales_data = [
+    {"region": "North", "amount": 100},
+    {"region": "North", "amount": 200},
+    {"region": "South", "amount": 150},
+    {"region": "East", "amount": 300},
+    {"region": "South", "amount": 50},
+    {"region": "East", "amount": 100}
+]
+sales_collection.insert_many(sales_data)
+
+# Aggregate total sales per region
+pipeline = [
+    {"$group": {"_id": "$region", "total_sales": {"$sum": "$amount"}}}
+]
+
+# Run aggregation
+aggregation_result = list(sales_collection.aggregate(pipeline))
+
+# Store results in a materialized view collection
+materialized_view = db["sales_by_region"]
+materialized_view.delete_many({})  # clear old data
+materialized_view.insert_many(aggregation_result)
+
+print("Materialized view created in 'sales_by_region' collection.")
+
+# Display the materialized view
+for doc in materialized_view.find():
+    print(doc)
+
+Sample Output:
+Order may vary because MongoDB doesn't guarantee aggregation order unless sorted:
+Materialized view created in 'sales_by_region' collection.
+{'_id': 'North', 'total_sales': 300}
+{'_id': 'South', 'total_sales': 200}
+{'_id': 'East', 'total_sales': 400}
+
+
+====================================================PROGRAM 8 =======================================================================
+Program 8
+(MapReduce)
+
+8. System Log Processing using MapReduce (Maximum Logged-In User)
+Aim: Design a distributed application using MapReduce which processes a log file of a system. List out the users who have logged for maximum period on the system. Use simple log file from the internet and process distribution mode on Hadoop platform (Java).
+
+Source Code
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class LogProcessorSimulator {
+    private static final String LOG_DATA =
+            "user:alice ip:192.168.1.5 action:LOGIN time:1714982400\n" +
+            "user:bob ip:192.168.1.12 action:LOGIN time:1714982450\n" +
+            "user:alice ip:192.168.1.5 action:LOGOUT time:1714985100\n" +
+            "user:charlie ip:192.168.1.9 action:LOGIN time:1714960000\n" +
+            "user:bob ip:192.168.1.12 action:LOGOUT time:1714989650\n" +
+            "user:charlie ip:192.168.1.9 action:LOGOUT time:1714986600\n" +
+            "user:alice ip:192.168.1.5 action:LOGIN time:1714990000\n" +
+            "user:alice ip:192.168.1.5 action:LOGOUT time:1714997200";
+
+    static class KeyValue {
+        String user;
+        long timestampWeight;
+
+        KeyValue(String user, long timestampWeight) {
+            this.user = user;
+            this.timestampWeight = timestampWeight;
+        }
+    }
+
+    public static void main(String[] args) {
+        String[] logLines = LOG_DATA.split("\n");
+        List<KeyValue> mapOutput = new ArrayList<>();
+
+        System.out.println("=== 1. MAP PHASE ===");
+        for (String line : logLines) {
+            if (line.trim().isEmpty()) continue;
+            String[] tokens = line.split(" ");
+            String username = "";
+            String action = "";
+            long timestamp = 0;
+
+            for (String token : tokens) {
+                if (token.startsWith("user:"))
+                    username = token.substring(5);
+                if (token.startsWith("action:"))
+                    action = token.substring(7);
+                if (token.startsWith("time:"))
+                    timestamp = Long.parseLong(token.substring(5));
+            }
+
+            if (!username.isEmpty()) {
+                long weight = action.equalsIgnoreCase("LOGIN") ? -timestamp : timestamp;
+                mapOutput.add(new KeyValue(username, weight));
+                System.out.printf("Mapped: key = %-8s | Value = %11d (%s)\n", username, weight, action);
+            }
+        }
+
+        System.out.println("\n=== 2. SHUFFLE & SORT PHASE ===");
+        Map<String, List<Long>> shuffledData = mapOutput.stream()
+                .collect(Collectors.groupingBy(
+                        kv -> kv.user,
+                        Collectors.mapping(kv -> kv.timestampWeight, Collectors.toList())
+                ));
+
+        shuffledData.forEach((user, weights) ->
+                System.out.printf("Grouped User: %-8s -> Values: %s\n", user, weights)
+        );
+
+        System.out.println("\n=== 3. REDUCE PHASE ===");
+        String topUser = "";
+        long maxDuration = -1;
+
+        for (Map.Entry<String, List<Long>> entry : shuffledData.entrySet()) {
+            String user = entry.getKey();
+            long totalSeconds = entry.getValue().stream()
+                    .mapToLong(Long::longValue).sum();
+            System.out.printf("Reduced: User = %-8s | Total Active Time = %d seconds\n",
+                    user, totalSeconds);
+
+            if (totalSeconds > maxDuration) {
+                maxDuration = totalSeconds;
+                topUser = user;
+            }
+        }
+
+        System.out.println("\n==========================================");
+        System.out.printf("MAXIMUM LOGGED USER: %s (%d seconds)\n", topUser.toUpperCase(),
+                maxDuration);
+        System.out.println("==========================================");
+    }
+}
+
+Output
+
+=== 1. MAP PHASE ===
+Mapped: key = alice    | Value = -1714982400 (LOGIN)
+Mapped: key = bob      | Value = -1714982450 (LOGIN)
+Mapped: key = alice    | Value =  1714985100 (LOGOUT)
+Mapped: key = charlie  | Value = -1714960000 (LOGIN)
+Mapped: key = bob      | Value =  1714989650 (LOGOUT)
+Mapped: key = charlie  | Value =  1714986600 (LOGOUT)
+Mapped: key = alice    | Value = -1714990000 (LOGIN)
+Mapped: key = alice    | Value =  1714997200 (LOGOUT)
+
+=== 2. SHUFFLE & SORT PHASE ===
+Grouped User: bob      -> Values: [-1714982450, 1714989650]
+Grouped User: alice    -> Values: [-1714982400, 1714985100, -1714990000, 1714997200]
+Grouped User: charlie  -> Values: [-1714960000, 1714986600]
+
+=== 3. REDUCE PHASE ===
+Reduced: User = bob      | Total Active Time = 7200 seconds
+Reduced: User = alice    | Total Active Time = 9900 seconds
+Reduced: User = charlie  | Total Active Time = 26600 seconds
+
+==========================================
+MAXIMUM LOGGED USER: CHARLIE (26600 seconds)
+==========================================
+
+====================================================PROGRAM 9 =======================================================================
+Program 9
+ (MapReduce Simulation)
+
+9. Program: Distributed Weather Data Processing using MapReduce
+Aim: Design and develop a distributed application to find the coldest/hottest year from the available weather data. Use weather data from the internet and process it using MapReduce.
+
+Source Code
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class WeatherMapReduceSimulator {
+    private static final String WEATHER_DATA =
+            "STATION001 1950 25.4 1\n" +
+            "STATION002 1950 28.1 1\n" +
+            "STATION001 1960 14.2 1\n" +
+            "STATION002 1960 99.9 0\n" +
+            "STATION001 1970 31.5 1\n" +
+            "STATION002 1970 33.2 1\n" +
+            "STATION001 1980 12.1 1\n" +
+            "STATION002 1980 10.5 1\n" +
+            "STATION001 1950 24.8 1\n" +
+            "STATION002 1960 15.6 1\n" +
+            "STATION001 1990 29.3 1";
+
+    static class WeatherPair {
+        String year;
+        double temperature;
+
+        WeatherPair(String year, double temperature) {
+            this.year = year;
+            this.temperature = temperature;
+        }
+    }
+
+    public static void main(String[] args) {
+        String[] dataLines = WEATHER_DATA.split("\n");
+        List<WeatherPair> mapOutput = new ArrayList<>();
+
+        System.out.println("=== 1. MAP PHASE ===");
+        for (String line : dataLines) {
+            if (line.trim().isEmpty()) continue;
+            String[] tokens = line.split(" ");
+            String year = tokens[1];
+            double temp = Double.parseDouble(tokens[2]);
+            int qualityFlag = Integer.parseInt(tokens[3]);
+
+            if (qualityFlag == 1) {
+                mapOutput.add(new WeatherPair(year, temp));
+                System.out.printf("Mapped: Year = %s | Temperature = %.1f°C\n", year, temp);
+            } else {
+                System.out.printf("[SKIPPED CORRUPTED DATA]: %s\n", line);
+            }
+        }
+
+        System.out.println("\n=== 2. SHUFFLE & SORT PHASE ===");
+        Map<String, List<Double>> shuffledData = mapOutput.stream()
+                .collect(Collectors.groupingBy(
+                        wp -> wp.year,
+                        Collectors.mapping(wp -> wp.temperature, Collectors.toList())
+                ));
+
+        shuffledData.forEach((year, temps) ->
+                System.out.printf("Grouped Year: %s -> Telemetry Readings: %s\n", year, temps)
+        );
+
+        System.out.println("\n=== 3. REDUCE PHASE (Aggregation) ===");
+        Map<String, Double> annualMaxTemps = new HashMap<>();
+        Map<String, Double> annualMinTemps = new HashMap<>();
+
+        for (Map.Entry<String, List<Double>> entry : shuffledData.entrySet()) {
+            String year = entry.getKey();
+            List<Double> temps = entry.getValue();
+            double maxTemp = Collections.max(temps);
+            double minTemp = Collections.min(temps);
+            annualMaxTemps.put(year, maxTemp);
+            annualMinTemps.put(year, minTemp);
+            System.out.printf("Reduced: Year = %s | Max Temp = %.1f°C | Min Temp = %.1f°C\n",
+                    year, maxTemp, minTemp);
+        }
+
+        String hottestYear = Collections.max(annualMaxTemps.entrySet(),
+                Map.Entry.comparingByValue()).getKey();
+        double hottestValue = annualMaxTemps.get(hottestYear);
+
+        String coolestYear = Collections.min(annualMinTemps.entrySet(),
+                Map.Entry.comparingByValue()).getKey();
+        double coolestValue = annualMinTemps.get(coolestYear);
+
+        System.out.println("\n==========================================");
+        System.out.printf("HOTTEST YEAR RECORDED: %s (%.1f°C)\n", hottestYear, hottestValue);
+        System.out.printf("COOLEST YEAR RECORDED: %s (%.1f°C)\n", coolestYear, coolestValue);
+        System.out.println("==========================================");
+    }
+}
+
+Output
+
+=== 1. MAP PHASE ===
+Mapped: Year = 1950 | Temperature = 25.4°C
+Mapped: Year = 1950 | Temperature = 28.1°C
+Mapped: Year = 1960 | Temperature = 14.2°C
+[SKIPPED CORRUPTED DATA]: STATION002 1960 99.9 0
+Mapped: Year = 1970 | Temperature = 31.5°C
+Mapped: Year = 1970 | Temperature = 33.2°C
+Mapped: Year = 1980 | Temperature = 12.1°C
+Mapped: Year = 1980 | Temperature = 10.5°C
+Mapped: Year = 1950 | Temperature = 24.8°C
+Mapped: Year = 1960 | Temperature = 15.6°C
+Mapped: Year = 1990 | Temperature = 29.3°C
+
+=== 2. SHUFFLE & SORT PHASE ===
+Grouped Year: 1950 -> Telemetry Readings: [25.4, 28.1, 24.8]
+Grouped Year: 1960 -> Telemetry Readings: [14.2, 15.6]
+Grouped Year: 1970 -> Telemetry Readings: [31.5, 33.2]
+Grouped Year: 1980 -> Telemetry Readings: [12.1, 10.5]
+Grouped Year: 1990 -> Telemetry Readings: [29.3]
+
+=== 3. REDUCE PHASE (Aggregation) ===
+Reduced: Year = 1950 | Max Temp = 28.1°C | Min Temp = 24.8°C
+Reduced: Year = 1960 | Max Temp = 15.6°C | Min Temp = 14.2°C
+Reduced: Year = 1970 | Max Temp = 33.2°C | Min Temp = 31.5°C
+Reduced: Year = 1980 | Max Temp = 12.1°C | Min Temp = 10.5°C
+Reduced: Year = 1990 | Max Temp = 29.3°C | Min Temp = 29.3°C
+
+==========================================
+HOTTEST YEAR RECORDED: 1970 (33.2°C)
+COOLEST YEAR RECORDED: 1980 (10.5°C)
+==========================================
+
+====================================================PROGRAM 10 =======================================================================
+Program 10
+
+HBase & HiveQL Application for Flight Information System
+Aim: Write an application using HBase and HiveQL for flight information system which will include creating, dropping and altering database tables.
+
+Source Code
+
+import json
+
+class FlightSystemEnvironment:
+    def __init__(self):
+        self.hbase_tables = {}
+        self.hive_tables = {}
+        print("Initializing Distributed Hadoop Environment Emulator...")
+        print("HBase & Hive services started successfully.\n")
+
+    def execute_hbase(self, command):
+        parts = [p.strip().replace(",", "").replace("'", "") for p in command.split()]
+        action = parts[0].lower()
+
+        if action == "create":
+            table_name = parts[1].rstrip(',')
+            cfs = parts[2:]
+            self.hbase_tables[table_name] = {
+                "column_families": cfs,
+                "disabled": False
+            }
+            print(f"HBase Shell > {command}")
+            print(f"=> Table '{table_name}' created with column families: {cfs}")
+
+        elif action == "alter":
+            table_name = parts[1].rstrip(',')
+            if "NAME" in command:
+                cf_new = command.split("=>")[-1].strip().replace("}", "").replace(",", "").replace("'", "")
+                self.hbase_tables[table_name]["column_families"].append(cf_new)
+                print(f"HBase Shell > {command}")
+                print(f"=> Table '{table_name}' altered. Added column family: {cf_new}")
+
+        elif action == 'disable':
+            table_name = parts[1]
+            if table_name in self.hbase_tables:
+                self.hbase_tables[table_name]["disabled"] = True
+                print(f"HBase Shell > {command}")
+                print(f"=> Table '{table_name}' disabled successfully.")
+
+        elif action == "drop":
+            table_name = parts[1]
+            if table_name in self.hbase_tables and self.hbase_tables[table_name]["disabled"]:
+                del self.hbase_tables[table_name]
+                print(f"HBase Shell > {command}")
+                print(f"=> Table '{table_name}' dropped from NoSQL storage layer.")
+            else:
+                print("=> ERROR: Table must be disabled before dropping.")
+
+        print("-" * 80)
+
+    def execute_hiveql(self, query):
+        clean_query = " ".join(query.split())
+        print(f"HiveQL > {query.strip()}")
+        if "CREATE DATABASE" in clean_query:
+            print("=> OK. Database 'flight_system' initiated.")
+        else:
+            print("=> OK. Managed table dropped.")
+        print("-" * 80)
+
+if __name__ == "__main__":
+    env = FlightSystemEnvironment()
+
+    print("\n--- [TASK 1] CREATING DATABASE TABLES ---")
+    env.execute_hbase("create 'flight_schedule', 'flight_details'")
+    env.execute_hbase("create 'customer_info', 'customer'")
+
+    external_table_query = """
+    CREATE EXTERNAL TABLE IF NOT EXISTS external_customer_info (
+        row_key STRING,
+        customer_name STRING,
+        passport_num STRING,
+        frequent_flyer_id STRING
+    )
+    """
+
+    internal_table_query = """
+    CREATE TABLE IF NOT EXISTS flight_schedule_internal (
+        flight_id STRING,
+        departure_city STRING,
+        arrival_city STRING,
+        departure_delay_mins INT
+    )
+    ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+    STORED AS TEXTFILE;
+    """
+    env.execute_hiveql(internal_table_query)
+
+    print("\n--- [TASK 2] ALTERING DATABASE TABLES ---")
+    env.execute_hbase("alter 'flight_schedule', NAME => ...")
+    env.execute_hiveql("ALTER TABLE flight_schedule...")
+    env.execute_hbase("disable 'flight_schedule'")
+    env.execute_hbase("drop 'flight_schedule'")
+    env.execute_hiveql("DROP TABLE IF EXISTS flight_schedule_internal;")
+
+    print("\nExecution complete. All Data Definition Language (DDL) operations demonstrated successfully.")
+
+Output
+
+Initializing Distributed Hadoop Environment Emulator...
+HBase & Hive services started successfully.
+
+[TASK 1] CREATING DATABASE TABLES
+HBase Shell > create 'flight_schedule', 'flight_details'
+=> Table 'customer_info' created with column families: ['customer_details']
+HiveQL > CREATE 'flight_schedule', 'flight_schedule'
+=> OK. Database 'flight_system' initialized.
+HiveQL > CREATE TABLE IF NOT EXISTS flight_schedule_internal (
+    flight_id STRING,
+    departure_city STRING,
+    arrival_city STRING,
+    departure_delay_mins INT
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+=> OK. Native Managed Table 'flight_schedule_internal' created.
+
+[TASK 2] ALTERING DATABASE TABLES
+HBase Shell > alter 'flight_schedule', NAME => 'flight_status'
+=> Table 'flight_schedule' altered. Added column family
+HiveQL > ALTER TABLE flight_schedule_internal ADD COLUMNS (aircraft_type STRING);
+HiveQL > DROP TABLE IF EXISTS external_customer_info;
+=> OK. External metadata dropped. (Underlying HBase NoSQL data remains entirely safe)
+
+Execution complete. All Data Definition Language (DDL) operations demonstrated successfully.
+
+
+====================================================PROGRAM 11 =======================================================================
+Program 11
+
+Data Visualization & Processing using Python, Pig & Hive
+
+Objectives
+1) Creating an external Hive table to connect to the HBase for customer information table.
+2) Load table with data, insert new values and fields in the table, join tables with Hive.
+
+Source Code
+
+import json
+
+class FlightSystemEnvironment:
+    def __init__(self):
+        self.hbase_tables = {
+            "customer_info": {}
+        }
+        self.hive_tables = {
+            "flight_schedule_internal": {
+                "columns": [
+                    "flight_id", "departure_city", "arrival_city",
+                    "departure_delay_mins"
+                ],
+                "data": []
+            }
+        }
+        print("Hadoop Distributed Cluster Status: ONLINE [Ready for analytical payloads]\n")
+
+    def execute_hive_dml(self, operations_description, query):
+        clean_query = " ".join(query.split())
+        print(f"HiveQL Execution Pool > {operations_description}")
+        print(f"SQL Command: {query.strip()}")
+
+        if "INSERT INTO TABLE flight_schedule_internal" in clean_query:
+            records = [
+                ("AA101", "New York", "Los Angeles", 15),
+                ("UA202", "Chicago", "San Francisco", 45),
+                ("DL303", "Atlanta", "Dallas", 0)
+            ]
+            self.hive_tables["flight_schedule_internal"]["data"].extend(records)
+            print(f"=> SUCCESS: HDFS cluster committed {len(records)} row blocks to local nodes.")
+
+        elif "INSERT INTO TABLE external_customer_info" in clean_query:
+            customers = [
+                ("CUST001", "Alice Smith", "A1234567", "FF992"),
+                ("CUST002", "Bob Jones", "B7654321", "FF104")
+            ]
+            for row, name, passport, ff_id in customers:
+                self.hbase_tables["customer_info"][row] = {
+                    "customer_details:name": name,
+                    "customer_details:passport": passport,
+                    "customer_details:ff_id": ff_id
+                }
+            print(f"=> SUCCESS: Committed {len(customers)} rows over Thrift Gateway to physical HBase storage")
+
+        elif "ALTER TABLE" in clean_query:
+            self.hive_tables["external_customer_info"] = ...
+
+STORED BY 'org.apache.hadoop.hive.hbase.HBaseStorageHandler'
+WITH SERDEPROPERTIES (
+    "hbase.columns.mapping" = ":key, customer_details:name, customer_details:passport, customer_details:ff_id"
+)
+TBLPROPERTIES ("hbase.table.name" = "customer_info");
+
+print("--- [STEP 1] ASSEMBLING EXTERNAL NOSQL DATA BRIDGE ---")
+print(f"HiveQL > {external_table_ddl.strip()}")
+print("=> OK. Metadata mapping confirmed. Virtual links bound to 'customer_info'")
+print("-" * 80)
+
+print("\n-- [STEP 2] LOAD TABLE METRICS WITH FLIGHT DATA ---")
+seed_internal = """
+INSERT INTO TABLE flight_schedule_internal VALUES
+('AA101', 'New York', 'Los Angeles', 15),
+('UA202', 'Chicago', 'San Francisco', 45),
+('DL303', 'Atlanta', 'Dallas', 0);
+"""
+cluster.execute_hive_dml("Seeding flight data logs inside Hive HDFS tables", seed_internal)
+
+seed_external = ...
+
+print("\n--- [STEP 3] EVOLVING SCHEMA MATRIX (NEW COLUMN INJECTION) ---")
+alter_query = "ALTER TABLE external_customer_info ADD COLUMNS (assigned_flight_id STRING);"
+cluster.execute_hive_dml("Evolving metadata columns to introduce flight-link mapping constraints", alter_query)
+
+update_cell_1 = "INSERT INTO TABLE external_customer_info (row_key, assigned_flight_id) VALUES ('CUST001', 'AA101');"
+
+print("\n--- [STEP 4] EVOLVING SCHEMA QUERY ---")
+join_query = """
+SELECT
+    c.row_key, c.customer_name, c.assigned_flight_id,
+    f.departure_city, f.arrival_city, f.departure_delay_mins
+FROM
+    external_customer_info c
+JOIN
+    flight_schedule_internal f
+ON
+    (c.assigned_flight_id = f.flight_id);
+"""
+cluster.execute_hive_dml("Merging external customer profiles with corresponding airport schedule telemetry data", join_query)
+
+Note: Some parts of the Python script in the handwritten notes—such as the CREATE EXTERNAL TABLE DDL string and the class instantiation cluster = FlightSystemEnvironment()—were partially omitted or truncated between pages in the notebook.
+
+Output
+
+Hadoop Distributed Cluster Status: ONLINE [Ready for analytical payloads]
+
+[STEP 1] ASSEMBLING EXTERNAL NOSQL DATA BRIDGE
+HiveQL > CREATE EXTERNAL TABLE IF NOT EXISTS external_customer_info (
+    row_key STRING,
+    passport_num STRING,
+    frequent_flyer_id STRING
+)
+STORED BY 'org.apache.hadoop.hive.hbase.HBaseStorageHandler' WITH SERDEPROPERTIES (
+
+[STEP 2] LOAD TABLE METRICS WITH FLIGHT DATA
+HiveQL Execution Pool > Seeding flight data logs inside Hive HDFS
+SQL Command: INSERT INTO TABLE flight_schedule_internal VALUES
+('AA101', 'New York', 'Los Angeles', 15),
+('UA202', 'Chicago', 'San Francisco', 45),
+('DL303', 'Atlanta', 'Dallas', 0);
+=> SUCCESS: HDFS cluster committed 3 row blocks to local nodes.
+
+[STEP 3] EVOLVING SCHEMA MATRIX (NEW COLUMN INJECTION)
+HiveQL Execution Pool > Evolving metadata columns to introduce flight-link mapping constraints.
+SQL Command: ALTER TABLE external_customer_info ADD COLUMNS (assigned_flight_id STRING);
+=> SUCCESS: Updated metastore definitions. New field slot available.
+
+[STEP 4] RUNNING ANALYTICAL JOIN QUERY
+HiveQL Execution Pool > Merging external customer profiles with corresponding airport schedule telemetry data
+SQL Command: SELECT
+    c.row_key, c.customer_name, c.assigned_flight_id, f.departure_city, f.arrival_city
+FROM
+    external_customer_info c
+JOIN
+    flight_schedule_internal f
+ON
+    (c.assigned_flight_id = f.flight_id);
+=> Query Status: MapReduce execution framework resolved [Fetch complete]
+
+
+
+
